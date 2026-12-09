@@ -22,9 +22,13 @@ def validate(line: str) -> None:
     """Enforce the competition constraints before writing anything."""
     if not line:
         raise ValueError("excuse line must not be empty")
+    if line != line.strip():
+        raise ValueError("excuse must not have leading/trailing whitespace")
     if "\n" in line or "\r" in line:
         raise ValueError("excuse must be exactly one line")
     if line.count(".") != 1 or not line.endswith("."):
+        raise ValueError("excuse must be exactly one sentence")
+    if "!" in line or "?" in line:
         raise ValueError("excuse must be exactly one sentence")
     if len(line) >= MAX_CHARS:
         raise ValueError(
